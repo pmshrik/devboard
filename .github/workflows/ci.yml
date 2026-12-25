@@ -25,6 +25,7 @@ jobs:
         working-directory: frontend
 
       - name: Run Linter
+        working-directory: ./frontend
         run: npm run lint
 
       - name: Run Tests
