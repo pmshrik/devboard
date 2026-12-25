@@ -1,4 +1,4 @@
-#Goal: Build the image for DevBoard Frontend and push to DockerHub
+#Goal: Build the image for DevBoard Frontend and push to DockerHub after Linting code
 name: CI
 
 on: 
