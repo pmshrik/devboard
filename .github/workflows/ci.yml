@@ -49,5 +49,4 @@ jobs:
           context: ./frontend
           file: ./frontend/Dockerfile.multistage
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/frontend:latest
-      
+          tags: ${{ vars.DOCKER_USERNAME }}/frontend:latest
