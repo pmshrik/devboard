@@ -74,6 +74,13 @@ jobs:
       - name: Verify dependencies
         run: go mod verify
 
+      - name: Run Go linting
+        uses: golangci/golangci-lint-action@v8
+        with:
+          version: v2.5.0
+          working-directory: backend
+          args: --timeout=5m
+
       - name: Run static analysis
         run: go vet ./...
 
