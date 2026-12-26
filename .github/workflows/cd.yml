@@ -3,15 +3,12 @@
 name: CD
 
 on:
-  workflow_run:
-    workflows: ["CI"]
-    types: [completed]
-    branches: [advanced]
+  workflow_call:
 
 jobs:
   deploy:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: self-hosted
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -25,7 +22,8 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Deploy the containers with Docker Compose
+      - name: Deploy containers with Docker Compose
         run: |
           docker compose pull
           docker compose up -d
+          docker compose ps
