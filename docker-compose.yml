@@ -22,7 +22,8 @@ services:
     build:
       context: ./backend
       args:
-        GO_IMAGE: ${GO_IMAGE:-dhi.io/golang:1-alpine}
+        GO_REPOSITORY: ${GO_REPOSITORY:-dhi.io/golang}
+        GO_VERSION: ${GO_VERSION:-1-alpine}
         image: pmshrik/backend:${IMAGE_TAG:-latest}
     environment:
       PORT: "${BACKEND_PORT}"
