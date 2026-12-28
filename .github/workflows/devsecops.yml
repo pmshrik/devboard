@@ -17,6 +17,7 @@ jobs:
 
   docker-image-scan:
     uses: ./.github/workflows/docker-scans.yml
+    secrets: inherit
 
   ci:
     needs:
