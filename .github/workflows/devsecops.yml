@@ -1,22 +1,28 @@
 #To Run the End to End CI/CD DevSecOps Pipeline
 name: DevSecOps CI
-on: 
-  push: 
+
+on:
+  push:
     branches: [master]
 
 jobs:
-  #Code Stage(With Shift Left Security)
   code-quality:
     uses: ./.github/workflows/code-quality.yml
 
-  #Secret Scanning Stage(with Shift Left Security)
   secret-scanning:
     uses: ./.github/workflows/secret-scanning.yml
 
-  #Dependency Scanning Stage(with Shift Left Security)
   dependency-scan:
     uses: ./.github/workflows/dependency-scan.yml
 
-  #Docker Image Check Stage(with Shift Left Security)
   docker-image-scan:
     uses: ./.github/workflows/docker-scans.yml
+
+  ci:
+    needs:
+      - code-quality
+      - secret-scanning
+      - dependency-scan
+      - docker-image-scan
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit
