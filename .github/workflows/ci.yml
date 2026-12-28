@@ -103,7 +103,7 @@ jobs:
           context: ./${{ matrix.folder }}
           file: ./${{ matrix.folder }}/Dockerfile
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/${{ matrix.folder }}:latest
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.folder }}:latest
 
   deploy:
     needs: build-and-push-images
