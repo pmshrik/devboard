@@ -1,0 +1,10 @@
+#To Run the End to End CI/CD DevSecOps Pipeline
+name: DevSecOps CI
+on: 
+  push: 
+    branches: [master]
+
+jobs:
+  #Code Stage(With Shift Left Security)
+  code-quality:
+    uses: ./.github/workflows/code-quality.yml
