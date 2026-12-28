@@ -16,3 +16,7 @@ jobs:
   #Dependency Scanning Stage(with Shift Left Security)
   dependency-scan:
     uses: ./.github/workflows/dependency-scan.yml
+
+  #Docker Image Check Stage(with Shift Left Security)
+  docker-image-scan:
+    uses: ./.github/workflows/docker-scans.yml

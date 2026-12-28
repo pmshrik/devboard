@@ -1,0 +1,18 @@
+#ensure the docker images are scanned for vulnerabilities and security issues
+name: Docker Scans
+on: 
+  workflow_call:
+jobs:
+  docker-file-lint-and-scan:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        folders: [backend, frontend]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: ${{ matrix.folders }}/Dockerfile Linter
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: ${{ matrix.folders }}/Dockerfile
