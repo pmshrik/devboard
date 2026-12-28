@@ -15,4 +15,4 @@ jobs:
       - name: ${{ matrix.folders }}/Dockerfile Linter
         uses: hadolint/hadolint-action@v3.1.0
         with:
-          dockerfile: ${{ matrix.folders }}/Dockersafile
+          dockerfile: ${{ matrix.folders }}/Dockerfile
