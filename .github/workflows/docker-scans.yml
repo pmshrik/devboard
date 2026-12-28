@@ -28,7 +28,7 @@ jobs:
         run: docker build -t ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.folders }}:latest ./${{ matrix.folders }}
 
       - name: Trivy Scan ${{ matrix.folders }}
-        uses: aquasecurity/trivy-action@v2
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.folders }}:latest
           format: 'table'
