@@ -39,8 +39,9 @@ services:
     build:
       context: ./frontend
       args:
-        NODE_BUILD_IMAGE: ${NODE_BUILD_IMAGE:-dhi.io/node:26-dev}
-        NODE_RUNTIME_IMAGE: ${NODE_RUNTIME_IMAGE:-dhi.io/node:26}
+        NODE_REPOSITORY: ${NODE_REPOSITORY:-dhi.io/node}
+        NODE_BUILD_VERSION: ${NODE_BUILD_VERSION:-26-dev}
+        NODE_RUNTIME_VERSION: ${NODE_RUNTIME_VERSION:-26}
     image: pmshrik/frontend:${IMAGE_TAG:-latest}
     depends_on:
       - backend
