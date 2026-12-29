@@ -24,7 +24,7 @@ services:
       args:
         GO_REPOSITORY: ${GO_REPOSITORY:-dhi.io/golang}
         GO_VERSION: ${GO_VERSION:-1-alpine}
-        image: pmshrik/devboard-backend:latest
+    image: pmshrik/devboard-backend:latest
     environment:
       PORT: "${BACKEND_PORT}"
       OTEL_SDK_DISABLED: "true"   # no collector locally
