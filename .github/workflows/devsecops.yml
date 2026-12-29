@@ -6,6 +6,7 @@ on:
     branches: [master]
 
 jobs:
+  ## -- CI --
   code-quality:
     uses: ./.github/workflows/code-quality.yml
 
@@ -29,6 +30,12 @@ jobs:
   docker-push:
     needs: [code-quality, secret-scanning, dependency-scan, docker-image-scan, sonar-scan, code-test-lint]
     uses: ./.github/workflows/docker-push.yml
+    secrets: inherit
+
+  # -- CD --
+  deploy:
+    needs: docker-push
+    uses: ./.github/workflows/deploy.yml
     secrets: inherit
 
   
