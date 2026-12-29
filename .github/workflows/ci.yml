@@ -97,14 +97,14 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       
-      - name: Docker build and push ${{ matrix.folder }} image
-        uses: docker/build-push-action@v7
-        with:
-          context: ./${{ matrix.folder }}
-          file: ./${{ matrix.folder }}/Dockerfile
-          pull: true
-          push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.folder }}:latest
+      # - name: Docker build and push ${{ matrix.folder }} image
+      #   uses: docker/build-push-action@v7
+      #   with:
+      #     context: ./${{ matrix.folder }}
+      #     file: ./${{ matrix.folder }}/Dockerfile
+      #     pull: true
+      #     push: true
+      #     tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.folder }}:latest
 
   deploy:
     needs: build-and-push-images
