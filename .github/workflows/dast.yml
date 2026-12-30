@@ -1,0 +1,20 @@
+#To ensure my running application is free from owasp top 10 vulnerabilities and 
+#security issues
+name: DAST OWASP ZAP Scan
+on:
+  workflow_call:
+
+jobs:
+  dast-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: OWASP ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          token:  ${{ secrets.GITHUB_TOKEN }}
+          target: 'http://${{ secrets.EC2_HOST }}:8080'
+          fail_action: false
+          allow_issue_writing: false
